@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="أداة عربية مجانية تساعدك على إعداد مسودات منشورات تسويقية وأوصاف منتجات وأفكار فيديوهات.">
+<meta name="theme-color" content="#101827"><title>صانع المحتوى العربي</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1220;color:#f4f7fb;font-family:system-ui,Tahoma,Arial;line-height:1.8}
+.wrap{max-width:900px;margin:auto;padding:20px 14px 45px}.nav{display:flex;gap:15px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:25px}.brand{font-weight:800;font-size:20px}.links{display:flex;gap:13px;flex-wrap:wrap}.links a,footer a{color:#65e0b2;text-decoration:none}
+.hero,.card{background:#121d30;border:1px solid #293952;border-radius:20px;padding:20px;margin:16px 0}.hero{background:linear-gradient(135deg,#173b42,#121d30)}h1{font-size:clamp(28px,6vw,42px);line-height:1.3;margin:0 0 8px}h2{margin-top:0}.muted,.note{color:#afbdce}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-weight:700;margin:12px 0 6px}input,textarea,select{width:100%;padding:12px;border:1px solid #40536d;border-radius:11px;background:#0b1628;color:white;font:inherit}textarea{min-height:100px}
+button{border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:800;cursor:pointer;background:#65e0b2;color:#082018;margin:12px 5px 0 0}.secondary{background:#293b54;color:white}.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.plan{background:#0b1628;border:1px solid #40536d;border-radius:15px;padding:16px}.price{font-size:30px;font-weight:900;color:#65e0b2}.plan button{width:100%}.output{white-space:pre-wrap;background:#091423;border:1px solid #30445e;border-radius:12px;padding:15px;min-height:120px}
+footer{border-top:1px solid #293952;margin-top:30px;padding-top:18px;color:#afbdce;font-size:14px}
+@media(max-width:600px){.grid,.plans{grid-template-columns:1fr}.nav{align-items:flex-start}}
+</style></head>
+<body><main class="wrap">
+<nav class="nav"><div class="brand">✦ صانع المحتوى العربي</div><div class="links"><a href="index.html">الرئيسية</a><a href="about.html">من نحن</a><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط</a><a href="contact.html">اتصل بنا</a></div></nav>
+<section class="hero"><h1>اكتب محتوى مشروعك بسهولة</h1><p class="muted">أنشئ مسودات عربية أولية لمنشوراتك وأوصاف منتجاتك وأفكار الفيديو. راجع النتائج وعدّلها لتناسب نشاطك قبل النشر.</p></section>
+<section class="card" id="pricing">
+<h2>خطط الاشتراك</h2>
+<p class="muted">اختر الخطة المناسبة لك. الدفع سيُفعّل بعد إعداد حساب Stripe وإضافة مفاتيح الدفع في Netlify.</p>
+<div class="plans">
+ <article class="plan"><h3>احترافية</h3><div class="price">9.99€ <small>/ شهرياً</small></div><p class="muted">للاستخدام الفردي وتجربة أدوات المحتوى.</p><ul><li>خطة شهرية قابلة للإلغاء</li><li>تفعيل المزايا بعد ربط الحساب</li></ul><button class="subscribe" data-plan="pro">اشترك في الاحترافية</button></article>
+ <article class="plan"><h3>أعمال</h3><div class="price">19.99€ <small>/ شهرياً</small></div><p class="muted">لأصحاب المشاريع والفرق الصغيرة.</p><ul><li>خطة شهرية قابلة للإلغاء</li><li>تفعيل المزايا بعد ربط الحساب</li></ul><button class="subscribe" data-plan="business">اشترك في الأعمال</button></article>
+</div>
+<p class="note" id="billing-status">تنبيه: الأسعار تجريبية. لن يتم تحصيل أي مبلغ قبل إعداد Stripe وتفعيل الأسعار الفعلية.</p>
+</section>
+<section class="card"><h2>أنشئ مسودتك</h2><div class="grid"><div><label for="kind">نوع المحتوى</label><select id="kind"><option value="post">منشور تسويقي</option><option value="product">وصف منتج</option><option value="video">فكرة فيديو قصير</option><option value="name">أسماء مشروع</option></select></div><div><label for="platform">المنصة</label><select id="platform"><option>Instagram</option><option>Facebook</option><option>TikTok</option><option>متجر إلكتروني</option></select></div></div>
+<label for="idea">موضوعك أو منتجك</label><textarea id="idea" placeholder="مثال: متجر قهوة مختصة يقدم خلطات طازجة..."></textarea><div class="grid"><div><label for="audience">الجمهور المستهدف</label><input id="audience" placeholder="مثال: محبو القهوة"></div><div><label for="tone">أسلوب الكتابة</label><select id="tone"><option value="friendly">ودّي</option><option value="professional">احترافي</option><option value="exciting">حماسي</option><option value="simple">بسيط ومباشر</option></select></div></div><button id="make">إنشاء مسودة</button><button class="secondary" id="clear">مسح</button><p class="note">ملاحظة: النسخة الحالية تستخدم قوالب محلية ولا تتصل بخدمة ذكاء اصطناعي. النتائج مسودات تحتاج مراجعة بشرية.</p></section>
+<section class="card"><h2>النتيجة</h2><div id="output" class="output">ستظهر المسودة هنا.</div><button id="copy">نسخ النص</button><button class="secondary" id="download">تنزيل TXT</button><span id="status" class="note"></span></section>
+<footer>© <span id="year"></span> صانع المحتوى العربي. لا توجد أرباح مضمونة من استخدام هذه الأداة.<br>روابط: <a href="about.html">من نحن</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="terms.html">الشروط</a> · <a href="contact.html">اتصل بنا</a></footer>
+</main><script>
+const el=id=>document.getElementById(id);let result='';
+const intros={friendly:'خلّينا نسهّلها عليك',professional:'نقدّم لك خياراً يستحق التجربة',exciting:'جاهز لتجربة مختلفة؟',simple:'إليك الفكرة ببساطة'};
+function generate(){let idea=el('idea').value.trim();if(!idea){el('status').textContent=' اكتب الموضوع أولاً.';return}
+let audience=el('audience').value.trim()||'المهتمين بهذا المجال',intro=intros[el('tone').value],kind=el('kind').value,platform=el('platform').value;
+if(kind==='post') result=`${intro} ✨\n\n${idea}\n\nإذا كنت من ${audience}، فقد يهمك هذا الموضوع. تعرّف على التفاصيل واختر ما يناسب احتياجك.\n\nما رأيك؟ اكتب سؤالك أو تجربتك في التعليقات.\n\n#محتوى_عربي #تسويق`;
+else if(kind==='product') result=`${idea}\n\n${intro}.\n\nقد يناسب هذا المنتج ${audience}. أضف هنا المواصفات الدقيقة، والسعر، وطريقة الاستخدام، وسياسة الاستبدال قبل النشر.\n\nالمميزات:\n• اذكر الفائدة الأساسية بوضوح.\n• أضف تفاصيل حقيقية قابلة للتحقق.\n• وضّح ما يميز المنتج دون مبالغة.`;
+else if(kind==='video') result=`فكرة فيديو لـ ${platform}\nالموضوع: ${idea}\nالجمهور: ${audience}\n\nالمشهد الأول: ابدأ بسؤال يجذب الانتباه.\nالمشهد الثاني: اشرح الفكرة أو اعرض المنتج بمعلومة صحيحة ومثال عملي.\nالمشهد الثالث: اختم بدعوة المشاهد للتعليق أو حفظ الفيديو.\n\nتأكد من صحة أي ادعاء قبل نشره.`;
+else result=`أسماء أولية لمشروع مرتبط بـ ${idea}:\n1. نقطة بداية\n2. بصمة\n3. مدى\n4. فكرة ونمو\n5. لمسة\n6. خطوة\n\nتحقق من توفر الاسم والنطاق والعلامة التجارية قبل اعتماده.`;
+el('output').textContent=result;el('status').textContent='تم إنشاء المسودة.'}
+el('make').onclick=generate;el('clear').onclick=()=>{el('idea').value='';el('audience').value='';result='';el('output').textContent='ستظهر المسودة هنا.';el('status').textContent=''};
+el('copy').onclick=async()=>{if(!result)return;try{await navigator.clipboard.writeText(result);el('status').textContent='تم النسخ.'}catch(e){el('status').textContent='انسخ النص يدوياً.'}};
+el('download').onclick=()=>{if(!result)return;let a=document.createElement('a'),u=URL.createObjectURL(new Blob([result],{type:'text/plain;charset=utf-8'}));a.href=u;a.download='arabic-content.txt';a.click();URL.revokeObjectURL(u)};
+document.querySelectorAll('.subscribe').forEach(btn=>btn.addEventListener('click',async()=>{
+ const status=el('billing-status'); btn.disabled=true; status.textContent='جارٍ تجهيز صفحة الدفع...';
+ try{
+  const response=await fetch('/.netlify/functions/create-checkout-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan:btn.dataset.plan})});
+  const data=await response.json();
+  if(!response.ok) throw new Error(data.error||'تعذر بدء الدفع');
+  if(!data.url) throw new Error('لم يتم استلام رابط الدفع');
+  window.location.href=data.url;
+ }catch(err){status.textContent=err.message;btn.disabled=false;}
+}));
+const params=new URLSearchParams(location.search);
+if(params.get('payment')==='success') el('billing-status').textContent='تم إكمال الدفع مبدئياً. ستحتاج المنصة إلى إعداد تفعيل الاشتراك وربطه بحساب المستخدم قبل تقديم المزايا.';
+if(params.get('payment')==='cancelled') el('billing-status').textContent='تم إلغاء عملية الدفع ولم يتم إكمال الاشتراك.';
+el('year').textContent=new Date().getFullYear();
+</script></body></html>
